@@ -1,0 +1,150 @@
+:root {
+    --bg-dark: #121212;
+    --bg-darker: #1e1e1e;
+    --bg-card: #1e1e1e;
+    --bg-button: #2d2d2d;
+    --bg-button-hover: #3a3a3a;
+    --bg-operator: #ff9500;
+    --bg-operator-hover: #ffb143;
+    --bg-equals: #ff9500;
+    --bg-equals-hover: #ffb143;
+    --text-primary: #ffffff;
+    --text-secondary: #a5a5a5;
+    --border-radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-primary);
+}
+
+.calculator {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    width: 320px;
+    max-width: 90vw;
+    margin: 1rem;
+}
+
+.display {
+    padding: 2rem;
+    text-align: right;
+    background-color: var(--bg-darker);
+}
+
+.previous-operand {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    min-height: 2rem;
+}
+
+.current-operand {
+    font-size: 2.5rem;
+    font-weight: 300;
+    min-height: 3rem;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    padding: 1.5rem;
+}
+
+.btn {
+    background-color: var(--bg-button);
+    border: none;
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 300;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60px; /* Fixed height for consistency */
+}
+
+.btn:hover:not(:disabled) {
+    background-color: var(--bg-button-hover);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.operator {
+    background-color: var(--bg-operator);
+    color: white;
+}
+
+.operator:hover:not(:disabled) {
+    background-color: var(--bg-operator-hover);
+}
+
+.equals {
+    background-color: var(--bg-equals);
+    color: white;
+    grid-column: span 1; /* Only one column, as specified */
+}
+
+.equals:hover:not(:disabled) {
+    background-color: var(--bg-equals-hover);
+}
+
+.span-two {
+    grid-column: span 2; /* 0 button spans two columns */
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .calculator {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .display {
+        padding: 1.5rem;
+    }
+
+    .previous-operand {
+        font-size: 1.25rem;
+    }
+
+    .current-operand {
+        font-size: 2rem;
+    }
+
+    .buttons {
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+
+    .btn {
+        font-size: 1.25rem;
+        height: 50px; /* Slightly smaller on mobile */
+    }
+}
